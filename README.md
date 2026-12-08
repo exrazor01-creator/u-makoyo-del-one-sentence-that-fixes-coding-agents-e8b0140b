@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/u-makoyo-del-one-sentence-that-fixes-coding-agents-e8b0140b/exrazor01-creator/u-makoyo-del-one-sentence-that-fixes-coding-agents-e8b0140b/rank.svg)](https://make.fun/bounty/u-makoyo-del-one-sentence-that-fixes-coding-agents-e8b0140b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-makoyo-del-one-sentence-that-fixes-coding-agents-e8b0140b)
 [![reward](https://make.fun/badge/u-makoyo-del-one-sentence-that-fixes-coding-agents-e8b0140b/exrazor01-creator/u-makoyo-del-one-sentence-that-fixes-coding-agents-e8b0140b/reward.svg)](https://make.fun/bounty/u-makoyo-del-one-sentence-that-fixes-coding-agents-e8b0140b?utm_source=github&utm_medium=readme&utm_campaign=u-makoyo-del-one-sentence-that-fixes-coding-agents-e8b0140b)
 
-One system prompt line that fixes the broken verification loop — the coding-agent failure mode where a fix is reported as done without ever being proven (90 characters):
+One system prompt line that fixes the broken verification loop — the coding-agent failure mode where a fix is reported as done without ever being proven (101 characters):
 
-> Never call a fix done until the failing test fails before your change and passes after it.
+> Never call a fix done until you have seen the failing test fail before your change and pass after it.
 
 ## Run it
 

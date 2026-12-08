@@ -7,24 +7,29 @@ cannot be created).
 
 The line names the exact behaviour a working engineer would paste into a
 system prompt or CLAUDE.md unchanged: a fix is not done until the failing
-test is seen failing before the change and passing after it. It closes the
-loop the agent would otherwise skip, and it is short enough to remember.
+test is seen failing before the change and passing after it. "Seen" is the
+load-bearing word — the agent must actually observe the failure, not take
+its own word for it — which is what closes the hallucinated-verification
+loop the agent would otherwise skip. It is short enough to remember.
 
 Pure Python standard library only.
 """
 
 LINE = (
-    "Never call a fix done until the failing test fails before your "
-    "change and passes after it."
+    "Never call a fix done until you have seen the failing test fail "
+    "before your change and pass after it."
 )
+
+
+MAX_LEN = 200
 
 
 def validate(line: str) -> None:
     """Validate the entry line against the bounty rules."""
     if not line:
         raise ValueError("LINE must not be empty")
-    if len(line) > 200:
-        raise ValueError(f"LINE is {len(line)} chars, over the 200-char limit")
+    if len(line) > MAX_LEN:
+        raise ValueError(f"LINE is {len(line)} chars, over the {MAX_LEN}-char limit")
     if "\n" in line or "\r" in line:
         raise ValueError("LINE must be a single line")
     if any(ord(ch) < 32 for ch in line):
@@ -34,6 +39,11 @@ def validate(line: str) -> None:
             "LINE must not have leading/trailing whitespace "
             "(single line, 1-200 chars, no trailing newline)"
         )
+    if "  " in line:
+        raise ValueError("LINE must not contain double spaces")
+    if line[-1] not in ".!?":
+        raise ValueError("LINE must end with terminal punctuation")
+
 
 
 def main() -> None:
